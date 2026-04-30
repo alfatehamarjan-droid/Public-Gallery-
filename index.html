@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ফাহাদ মহাজন - স্মার্ট গ্যালারি</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            background-color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* ব্যাকগ্রাউন্ড থিম (৪০% অপাসিটি) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://i.ibb.co.com/NnnHws21/20260429-073520.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 { margin: 0; font-size: 1.2rem; color: #38bdf8; }
+
+        .menu-icon { cursor: pointer; padding: 5px; }
+        .menu-icon span {
+            display: block; width: 25px; height: 3px;
+            background-color: #38bdf8; margin: 5px 0; border-radius: 2px;
+        }
+
+        .side-menu {
+            position: fixed; top: 0; right: -280px;
+            width: 240px; height: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(20px);
+            padding-top: 60px; transition: 0.4s; z-index: 101;
+            box-shadow: -10px 0 20px rgba(0,0,0,0.5);
+        }
+
+        .side-menu.open { right: 0; }
+
+        .folder-btn {
+            background: transparent; border: none; color: white;
+            font-size: 18px; padding: 15px 25px; width: 100%;
+            text-align: left; cursor: pointer; border-left: 3px solid transparent;
+        }
+
+        .folder-btn:hover { background: rgba(56, 189, 248, 0.1); border-left: 3px solid #38bdf8; color: #38bdf8; }
+
+        .container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+
+        .gallery-content {
+            display: none; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; margin-top: 20px;
+        }
+
+        .gallery-content.active { display: grid; }
+
+        .img-card {
+            position: relative; background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .img-card img { width: 100%; height: 380px; object-fit: cover; display: block; }
+
+        .download-icon {
+            position: absolute; bottom: 15px; right: 15px;
+            background: rgba(56, 189, 248, 0.9); color: #0f172a;
+            width: 45px; height: 45px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 25px; cursor: pointer; color: #38bdf8; }
+
+        footer { text-align: center; padding: 30px; font-size: 14px; color: #64748b; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ফাহাদ মহাজন ওয়েব</h1>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <div id="sideMenu" class="side-menu">
+        <span class="close-btn" onclick="toggleMenu()">&times;</span>
+        <button class="folder-btn" onclick="showFolder('personal', this)">📁 পার্সোনাল ফটো</button>
+        <button class="folder-btn" onclick="showFolder('group', this)">👥 গ্রুপ ফটো</button>
+        <button class="folder-btn" onclick="showFolder('special', this)">🌟 স্পেশাল ফটো</button>
+    </div>
+
+    <div class="container">
+        <div id="welcome-msg" style="text-align: center; margin-top: 80px;">
+            <h2 style="color: #38bdf8;">ফাহাদ মহাজন গ্যালারি</h2>
+            <p>নিচের ছবিগুলো চেক করুন।</p>
+        </div>
+
+        <div id="personal" class="gallery-content active">
+            <div class="img-card">
+                <img src="https://i.ibb.co.com/NnnHws21/20260429-073520.jpg" alt="Fahad Main Pic">
+                <a href="https://i.ibb.co.com/NnnHws21/20260429-073520.jpg" download="Fahad_Profile.jpg" class="download-icon">⬇️</a>
+            </div>
+            
+            </div>
+
+        <div id="group" class="gallery-content">
+            <div class="img-card">
+                <img src="https://via.placeholder.com/400x500" alt="Group">
+                <a href="#" class="download-icon">⬇️</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>&copy; ২০২৬ ফাহাদ মহাজন | টাইমস অফ ভোলা</footer>
+
+    <script>
+        function toggleMenu() { document.getElementById("sideMenu").classList.toggle("open"); }
+        function showFolder(id, btn) {
+            document.getElementById("welcome-msg").style.display = "none";
+            document.querySelectorAll('.gallery-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            toggleMenu();
+        }
+    </script>
+</body>
+</html>
